@@ -4,7 +4,7 @@ import psutil
 
 # Authentication Configuration
 # Set to a non-empty string to require a password on the phone interface
-PASSWORD = "444433"
+PASSWORD = "000000"
 
 # Networking Defaults
 PORT = 5000
