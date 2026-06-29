@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>YT Phone Remote</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div id="auth-overlay" class="overlay hidden">
+        <div class="modal">
+            <h2>Enter Server Password</h2>
+            <input type="password" id="password-input" placeholder="Password">
+            <button id="auth-btn">Connect</button>
+            <p id="auth-error" class="error"></p>
+        </div>
+    </div>
+
+    <div id="app-container">
+        <header class="telemetry-bar">
+            <div>IP: <span id="telemetry-ip">{{ server_ip }}</span></div>
+            <div>Ping: <span id="telemetry-ping">--</span> ms</div>
+            <div>Devices: <span id="telemetry-devices">0</span></div>
+            <div>Bat: <span id="telemetry-battery">--</span></div>
+        </header>
+
+        <div id="touch-pad" class="gesture-zone">
+            <div class="pad-label">
+                <h3>Control Trackpad</h3>
+                <p>Swipe Up/Down for Videos • Tap to Pause</p>
+            </div>
+            <div id="connection-status" class="status-indicator offline">Disconnected</div>
+        </div>
+
+        <footer class="controls-panel">
+            <div class="control-row">
+                <button class="btn" id="btn-vol-down">Vol -</button>
+                <button class="btn" id="btn-vol-up">Vol +</button>
+                <button class="btn id-toggle" id="btn-mute">Mute</button>
+            </div>
+            <div class="control-row">
+                <button class="btn" id="btn-fullscreen">Fullscreen</button>
+                <button class="btn" id="btn-exit-fs">Exit FS</button>
+            </div>
+            <div class="control-row">
+                <button class="btn dynamic-btn" id="btn-listen">Listen Live</button>
+            </div>
+        </footer>
+    </div>
+
+    <audio id="live-audio-player" style="display: none;"></audio>
+
+    <script>
+        // Directly inject critical environment variables from Flask render scope
+        const REQUIRE_PASSWORD = {{ require_password }};
+    </script>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
